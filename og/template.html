@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>OG image template (1200x630)</title>
+<style>
+  @font-face { font-family: "Playfair Display"; font-weight: 400 900; src: url("../src/assets/fonts/playfair-display-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Playfair Display"; font-weight: 400 900; src: url("../src/assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: "Inter"; font-weight: 100 900; src: url("../src/assets/fonts/inter-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Inter"; font-weight: 100 900; src: url("../src/assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #FAF6F0; font-family: "Inter", sans-serif; color: #2C1E16; display: flex; align-items: center; }
+  .frame { position: absolute; inset: 24px; border: 3px solid #C59B27; border-radius: 18px; }
+  .cover { flex: none; width: 330px; height: 495px; margin-left: 110px; border-radius: 6px 16px 16px 6px; background: linear-gradient(135deg, #7d3838, #6B2D2D 45%, #4d1f1f); color: #FAF6F0; text-align: center; padding: 34px 26px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; box-shadow: 22px 26px 40px rgba(44,30,22,.35); position: relative; transform: rotate(-3deg); }
+  .cover::before { content: ""; position: absolute; inset: 14px; border: 2px solid #C59B27; border-radius: 4px 12px 12px 4px; }
+  .cover p.t { font: 800 33px/1.15 "Playfair Display", serif; position: relative; }
+  .cover p.t em { color: #C59B27; font-style: normal; }
+  .cover svg { width: 200px; position: relative; }
+  .cover p.s { font-size: 16px; font-style: italic; position: relative; }
+  .text { margin-left: 90px; margin-right: 80px; }
+  .badge { display: inline-block; padding: 8px 20px; border: 2px solid #C59B27; border-radius: 999px; background: rgba(197,155,39,.14); color: #6b5000; font-weight: 600; font-size: 22px; }
+  h1 { font: 800 62px/1.1 "Playfair Display", serif; color: #6B2D2D; margin-top: 26px; }
+  p.sub { margin-top: 22px; font-size: 28px; color: #5b4a3f; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="cover">
+  <p class="t">Він має знати <em>якої температури</em> я люблю чай</p>
+  <svg viewBox="0 0 160 160">
+    <g fill="none" stroke="#C59B27" stroke-width="3.5" stroke-linecap="round"><path d="M50 46c-7-8 7-13 0-24"/><path d="M70 46c-7-8 7-13 0-24"/></g>
+    <ellipse cx="80" cy="134" rx="58" ry="9" fill="#C59B27"/>
+    <path d="M124 72h8a15 15 0 0 1 0 30h-12" fill="none" stroke="#FAF6F0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M36 62h88v22c0 24-20 42-44 42S36 108 36 84z" fill="#FAF6F0"/>
+    <ellipse cx="80" cy="62" rx="44" ry="8" fill="#E9DCC8"/>
+    <ellipse cx="80" cy="62" rx="39" ry="5.5" fill="#A4552F"/>
+    <g transform="translate(78 94) rotate(30)"><rect x="-4.5" y="-62" width="9" height="62" rx="4.5" fill="#fff" stroke="#6B2D2D" stroke-width="2"/><rect x="-1.8" y="-32" width="3.6" height="34" rx="1.8" fill="#E04B3A"/><circle cy="6" r="8" fill="#E04B3A" stroke="#6B2D2D" stroke-width="2"/><path d="M5 -52h5M5 -44h3M5 -36h5" stroke="#6B2D2D" stroke-width="1.5"/></g>
+  </svg>
+  <p class="s">Посібник з телепатії та побутової безпорадності</p>
+</div>
+<div class="text">
+  <span class="badge">Сатиричний бестселер, якого не існує</span>
+  <h1>Він має знати якої температури я люблю чай</h1>
+  <p class="sub">Вигадана книга за мотивами вірусного відео. Калькулятор температури чаю і справжні поради.</p>
+</div>
+</body>
+</html>

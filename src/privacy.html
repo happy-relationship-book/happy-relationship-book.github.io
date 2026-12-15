@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конфіденційність і cookies — «Він має знати якої температури я люблю чай»</title>
+  <meta name="description" content="Які дані збирає фан-сайт вигаданої книги «Він має знати якої температури я люблю чай»: нічого без вашої згоди. Як працює аналітика й як змінити вибір.">
+  <link rel="canonical" href="https://happy-relationship-book.github.io/privacy.html">
+  <meta name="theme-color" content="#6B2D2D">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">← Він має знати…</a>
+    </div>
+  </header>
+  <main class="container prose">
+    <h1>Конфіденційність і cookies</h1>
+    <p>Це розважальний фан-проєкт. Ми прагнемо знати про вас якомога менше.</p>
+
+    <h2>Що відбувається без вашої згоди</h2>
+    <ul>
+      <li>Шрифти й усі файли сайту віддаються з нашого домену, без Google Fonts та інших CDN.</li>
+      <li>Google Tag Manager, Google Analytics і будь-які рекламні скрипти <strong>не завантажуються</strong>.</li>
+      <li>Відео з YouTube не завантажується, доки ви самі не натиснете «Відтворити». Тоді використовується режим youtube-nocookie.com, але YouTube усе одно може отримати технічні дані про ваш візит.</li>
+      <li>Сторінку розміщено на GitHub Pages: як хостинг-провайдер GitHub може вести технічні журнали запитів (наприклад, IP-адресу).</li>
+    </ul>
+
+    <h2>Що зберігається у вашому браузері</h2>
+    <p>Лише ваш вибір щодо аналітики (ключ <code>hrb-consent-v1</code> у <code>localStorage</code>). Калькулятор нічого нікуди не надсилає й не зберігає.</p>
+
+    <h2>Якщо ви натиснули «Прийняти»</h2>
+    <p>Тоді завантажується Google Tag Manager (контейнер GTM-5RMJX8LR), Google Consent Mode v2 оновлюється до стану granted, і Google може встановлювати cookies та збирати статистику використання сайту. Також ми фіксуємо прості події: клік на кнопку підписки, запуск відео, використання калькулятора.</p>
+
+    <h2>Як змінити або відкликати згоду</h2>
+    <p>Натисніть кнопку нижче. Після відхилення сторінка перезавантажиться без скриптів Google, а їхні cookies на цьому домені буде видалено.</p>
+    <p><button class="btn btn--ghost" type="button" data-consent-open>Змінити налаштування згоди</button></p>
+
+    <h2>Зовнішні посилання</h2>
+    <p>Кнопки «Повідомити про вихід книги» та «Підписатись на книгу» ведуть на сторінку очікування в сервісі Poklych (poklych.com). Він має власні правила обробки даних.</p>
+
+    <h2>Зворотний зв'язок</h2>
+    <p>Питання, прохання щодо контенту чи звернення правовласників: <a href="https://github.com/happy-relationship-book/happy-relationship-book.github.io/issues" target="_blank" rel="noopener">створіть issue в репозиторії</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Фан-проєкт за мотивами відео Микити Механікова. Книга є вигаданою.</p>
+    </div>
+  </footer>
+
+  <section class="consent" id="consent" aria-label="Згода на аналітику" hidden>
+    <div class="consent__inner">
+      <p>Сайт може використовувати Google Tag Manager і Google Analytics, але <strong>лише за вашою згодою</strong>.</p>
+      <div class="consent__actions">
+        <button class="btn" type="button" data-consent="accept">Прийняти</button>
+        <button class="btn btn--ghost" type="button" data-consent="decline">Відхилити</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
