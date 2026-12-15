@@ -51,9 +51,9 @@
   function grant() {
     gtag('consent', 'update', {
       analytics_storage: 'granted',
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted'
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
     });
     window.dataLayer.push({ event: 'consent_granted' });
     loadGtm();
@@ -66,14 +66,20 @@
 
   const banner = document.getElementById('consent');
 
-  function showBanner() {
+  let lastTrigger = null;
+
+  function showBanner(moveFocus) {
     if (!banner) { return; }
     banner.hidden = false;
-    const first = banner.querySelector('button');
-    if (first) { first.focus(); }
+    if (moveFocus) {
+      const first = banner.querySelector('button');
+      if (first) { first.focus(); }
+    }
   }
   function hideBanner() {
     if (banner) { banner.hidden = true; }
+    if (lastTrigger && document.contains(lastTrigger)) { lastTrigger.focus(); }
+    lastTrigger = null;
   }
 
   function decide(value) {
@@ -101,7 +107,7 @@
   if (stored === 'granted') {
     grant();
   } else if (stored !== 'denied') {
-    showBanner();
+    showBanner(false);
   }
 
   document.addEventListener('click', function (e) {
@@ -110,7 +116,8 @@
     if (t.hasAttribute('data-consent')) {
       decide(t.getAttribute('data-consent') === 'accept' ? 'granted' : 'denied');
     } else if (t.hasAttribute('data-consent-open')) {
-      showBanner();
+      lastTrigger = t;
+      showBanner(true);
     } else if (t.hasAttribute('data-cta')) {
       track('cta_click', { cta_location: t.getAttribute('data-cta') });
     }
@@ -121,6 +128,7 @@
   if (facade) {
     facade.addEventListener('click', function () {
       const id = facade.getAttribute('data-video-id');
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) { return; }
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
       iframe.title = 'YouTube Shorts: першоджерело мему про книгу';
@@ -128,6 +136,7 @@
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       facade.replaceWith(iframe);
+      iframe.tabIndex = -1;
       iframe.focus();
       track('video_play', { video_id: id });
     });
@@ -147,6 +156,7 @@
     ];
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
       let score = 0;
       form.querySelectorAll('select').forEach(function (s) { score += Number(s.value); });
       // 0 → 0, 1–2 → 1, 3 → 2, 4–5 → 3, 6 → 4

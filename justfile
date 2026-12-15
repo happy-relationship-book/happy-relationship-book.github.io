@@ -15,14 +15,14 @@ default:
 # Локальний сервер на http://localhost:8080 (віддає src/)
 serve:
     docker rm -f {{prefix}}-serve >/dev/null 2>&1 || true
-    docker run --rm --init --name {{prefix}}-serve --label project={{prefix}} -p 8080:8080 \
+    docker run --rm --init --name {{prefix}}-serve --user {{uid}}:{{gid}} --label project={{prefix}} -p 127.0.0.1:8080:8080 \
         -v "$PWD/src:/site:ro" -w /site python:3.13-alpine \
         python -m http.server 8080 --bind 0.0.0.0
 
 # Локальний сервер для перевірки готового dist/ (після just build)
 serve-dist:
     docker rm -f {{prefix}}-serve >/dev/null 2>&1 || true
-    docker run --rm --init --name {{prefix}}-serve --label project={{prefix}} -p 8080:8080 \
+    docker run --rm --init --name {{prefix}}-serve --user {{uid}}:{{gid}} --label project={{prefix}} -p 127.0.0.1:8080:8080 \
         -v "$PWD/dist:/site:ro" -w /site python:3.13-alpine \
         python -m http.server 8080 --bind 0.0.0.0
 
