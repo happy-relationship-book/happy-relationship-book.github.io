@@ -5,7 +5,7 @@
 FROM node:22-alpine AS tools
 WORKDIR /opt/tools
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY tools/ ./
 ENV PATH=/opt/tools/node_modules/.bin:$PATH
 WORKDIR /work
